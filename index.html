@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal - Advanced Learning</title>
+    <!-- Bootstrap CSS (for quick styling) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .section-title {
+            margin: 30px 0 20px;
+            font-weight: 600;
+            border-left: 5px solid #0d6efd;
+            padding-left: 15px;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .quiz-option {
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+        .quiz-option:hover {
+            background: #e9ecef;
+        }
+        .quiz-option.selected {
+            background: #0d6efd;
+            color: white;
+            border-color: #0d6efd;
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap"></i> EduPortal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#notes">Notes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#papers">Past Papers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#datesheets">Date Sheets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#results">Results</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">Online Test</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1><i class="fas fa-book-open"></i> EduPortal - Behtar Taleem Kay Liye</h1>
+            <p class="lead">Notes, Past Papers, Results aur Online Test – Sab kuch ek jagah!</p>
+        </div>
+    </section>
+
+    <div class="container my-4">
+
+        <!-- Notes Section -->
+        <section id="notes">
+            <h2 class="section-title"><i class="fas fa-sticky-note"></i> Notes (Class 9-12)</h2>
+            <div class="row" id="notesContainer"></div>
+        </section>
+<!-- Login/Register Buttons -->
+<div class="text-end mb-3">
+  <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+  <button class="btn btn-danger d-none" id="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Login</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="email" id="loginEmail" class="form-control mb-2" placeholder="Email">
+        <input type="password" id="loginPassword" class="form-control mb-2" placeholder="Password">
+        <button class="btn btn-primary" onclick="login()">Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Register</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="regName" class="form-control mb-2" placeholder="Name">
+        <input type="email" id="regEmail" class="form-control mb-2" placeholder="Email">
+        <input type="password" id="regPassword" class="form-control mb-2" placeholder="Password">
+        <button class="btn btn-primary" onclick="register()">Register</button>
+      </div>
+    </div>
+  </div>
+</div>
+        <!-- Past Papers Section -->
+        <section id="papers" class="mt-5">
+            <h2 class="section-title"><i class="fas fa-archive"></i> Past Papers</h2>
+            <div class="filter-section">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label>Board</label>
+                        <select class="form-select" id="boardFilter">
+                            <option value="all">All Boards</option>
+                            <option value="lahore">Lahore Board</option>
+                            <option value="gujranwala">Gujranwala Board</option>
+                            <option value="federal">Federal Board</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Class</label>
+                        <select class="form-select" id="classFilter">
+                            <option value="all">All Classes</option>
+                            <option value="9">9th</option>
+                            <option value="10">10th</option>
+                            <option value="11">11th</option>
+                            <option value="12">12th</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Year</label>
+                        <select class="form-select" id="yearFilter">
+                            <option value="all">All Years</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="papersContainer"></div>
+        </section>
+
+
+        <!-- Date Sheets Section -->
+        <section id="datesheets" class="mt-5">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Latest Date Sheets</h2>
+            <div class="list-group" id="dateSheetList"></div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="mt-5">
+            <h2 class="section-title"><i class="fas fa-poll"></i> Check Result</h2>
+            <div class="card p-4">
+                <div class="mb-3">
+                    <label for="rollNumber" class="form-label">Roll Number</label>
+                    <input type="text" class="form-control" id="rollNumber" placeholder="e.g., 123456">
+                </div>
+                <button class="btn btn-primary" onclick="checkResult()">Check Result</button>
+                <div id="resultDisplay" class="mt-3"></div>
+            </div>
+        </section>
+
+        <!-- Online Test Section -->
+        <section id="quiz" class="mt-5">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> Online Test (MCQs)</h2>
+            <div class="card p-4">
+                <div id="quizArea">
+                    <h5 id="questionText"></h5>
+                    <div id="optionsArea" class="mt-3"></div>
+                    <button class="btn btn-success mt-3" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+                <div id="quizResult" class="mt-3"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 EduPortal. Developed by <strong>Your Name</strong></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Application Script -->
+    <script>
+        // -------------------- MOCK DATA --------------------
+        const notesData = [
+            { id: 1, class: '9th', subject: 'Physics', content: 'Chapter 1: Physical Quantities & Measurement', link: '#' },
+            { id: 2, class: '9th', subject: 'Chemistry', content: 'Chapter 1: Fundamentals of Chemistry', link: '#' },
+            { id: 3, class: '10th', subject: 'Biology', content: 'Chapter 1: Gaseous Exchange', link: '#' },
+            { id: 4, class: '10th', subject: 'Mathematics', content: 'Chapter 1: Quadratic Equations', link: '#' },
+            { id: 5, class: '11th', subject: 'Physics', content: 'Chapter 1: Measurements', link: '#' },
+            { id: 6, class: '12th', subject: 'Chemistry', content: 'Chapter 1: Periodic Classification', link: '#' },
+        ];
+
+        const papersData = [
+            { id: 1, board: 'lahore', class: '9', year: '2023', subject: 'Physics', link: '#' },
+            { id: 2, board: 'lahore', class: '9', year: '2022', subject: 'Chemistry', link: '#' },
+            { id: 3, board: 'gujranwala', class: '10', year: '2023', subject: 'Mathematics', link: '#' },
+            { id: 4, board: 'federal', class: '11', year: '2023', subject: 'Biology', link: '#' },
+            { id: 5, board: 'lahore', class: '12', year: '2021', subject: 'English', link: '#' },
+            { id: 6, board: 'gujranwala', class: '9', year: '2022', subject: 'Urdu', link: '#' },
+        ];
+
+        const dateSheets = [
+            { board: 'Lahore Board', class: '9th', date: '15 March 2025', link: '#' },
+            { board: 'Lahore Board', class: '10th', date: '18 March 2025', link: '#' },
+            { board: 'Gujranwala Board', class: '9th', date: '20 March 2025', link: '#' },
+            { board: 'Federal Board', class: '11th', date: '25 March 2025', link: '#' },
+        ];
+
+        const quizQuestions = [
+            {
+                question: "Pakistan ka qayam kab hua?",
+                options: ["1945", "1946", "1947", "1948"],
+                correct: 2
+            },
+            {
+                question: "Quaid-e-Azam ka naam kya tha?",
+                options: ["Muhammad Ali Jinnah", "Allama Iqbal", "Liaquat Ali Khan", "Sir Syed Ahmed Khan"],
+                correct: 0
+            },
+            {
+                question: "National language of Pakistan?",
+                options: ["Urdu", "Punjabi", "Sindhi", "English"],
+                correct: 0
+            }
+        ];
+// API Base URL (change after deployment)
+const API_URL = 'http://localhost:5000/api'; // later replace with your backend URL
+
+// Check if user logged in on load
+let token = localStorage.getItem('token');
+if (token) {
+  document.querySelector('#logoutBtn').classList.remove('d-none');
+  // Hide login/register buttons
+  document.querySelector('[data-bs-target="#loginModal"]').classList.add('d-none');
+  document.querySelector('[data-bs-target="#registerModal"]').classList.add('d-none');
+}
+
+// Register
+async function register() {
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  const password = document.getElementById('regPassword').value;
+  const res = await fetch(API_URL + '/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, password })
+  });
+  const data = await res.json();
+  if (res.ok) {
+    localStorage.setItem('token', data.token);
+    location.reload();
+  } else {
+    alert(data.msg);
+  }
+}
+
+// Login
+async function login() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const res = await fetch(API_URL + '/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  const data = await res.json();
+  if (res.ok) {
+    localStorage.setItem('token', data.token);
+    location.reload();
+  } else {
+    alert(data.msg);
+  }
+}
+
+function logout() {
+  localStorage.removeItem('token');
+  location.reload();
+}
+
+// Fetch notes from backend (replace static notesData)
+async function loadNotes() {
+  const res = await fetch(API_URL + '/notes');
+  const notes = await res.json();
+  // Render notes dynamically (similar to before)
+  // ... render code
+}
+
+// Save note
+async function saveNote(noteId) {
+  const token = localStorage.getItem('token');
+  if (!token) { alert('Please login first'); return; }
+  const res = await fetch(API_URL + `/save-note/${noteId}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-auth-token': token
+    }
+  });
+  if (res.ok) alert('Note saved!');
+  else alert('Error saving note');
+}
+
+// Similar for papers and result
+        // -------------------- RENDER NOTES --------------------
+        function renderNotes() {
+            const container = document.getElementById('notesContainer');
+            container.innerHTML = '';
+            notesData.forEach(note => {
+                container.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">${note.subject} - ${note.class}</h5>
+                                <p class="card-text">${note.content}</p>
+                                <a href="${note.link}" class="btn btn-sm btn-primary">View Notes</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // -------------------- RENDER PAST PAPERS (with filters) --------------------
+        function renderPapers() {
+            const board = document.getElementById('boardFilter').value;
+            const classVal = document.getElementById('classFilter').value;
+            const year = document.getElementById('yearFilter').value;
+
+            const filtered = papersData.filter(p => 
+                (board === 'all' || p.board === board) &&
+                (classVal === 'all' || p.class === classVal) &&
+                (year === 'all' || p.year === year)
+            );
+
+            const container = document.getElementById('papersContainer');
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-muted">No papers found.</p>';
+                return;
+            }
+            filtered.forEach(p => {
+                container.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">${p.subject} - Class ${p.class}</h5>
+                                <p class="card-text">Board: ${p.board} | Year: ${p.year}</p>
+                                <a href="${p.link}" class="btn btn-sm btn-outline-primary">Download</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // -------------------- RENDER DATE SHEETS --------------------
+        function renderDateSheets() {
+            const container = document.getElementById('dateSheetList');
+            container.innerHTML = '';
+            dateSheets.forEach(ds => {
+                container.innerHTML += `
+                    <a href="${ds.link}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">${ds.board} - ${ds.class}</h6>
+                            <small>${ds.date}</small>
+                        </div>
+                        <p class="mb-1">Check date sheet for details.</p>
+                    </a>
+                `;
+            });
+        }
+
+        // -------------------- RESULT CHECK (MOCK) --------------------
+        function checkResult() {
+            const roll = document.getElementById('rollNumber').value;
+            const display = document.getElementById('resultDisplay');
+            if (roll.trim() === '') {
+                display.innerHTML = '<div class="alert alert-warning">Please enter roll number.</div>';
+                return;
+            }
+            // Mock result: if roll number length > 3, show pass, else fail
+            const passed = roll.length > 3;
+            if (passed) {
+                display.innerHTML = '<div class="alert alert-success">Roll Number ' + roll + ' : Pass (85%)</div>';
+            } else {
+                display.innerHTML = '<div class="alert alert-danger">Roll Number ' + roll + ' : Fail (35%)</div>';
+            }
+        }
+
+        // -------------------- QUIZ LOGIC --------------------
+        let currentQuiz = 0;
+        let score = 0;
+        let selectedOption = -1;
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQuiz];
+            document.getElementById('questionText').innerText = q.question;
+            let optsHtml = '';
+            q.options.forEach((opt, index) => {
+                optsHtml += `<div class="quiz-option" onclick="selectOption(${index})" id="opt${index}">${opt}</div>`;
+            });
+            document.getElementById('optionsArea').innerHTML = optsHtml;
+            document.getElementById('nextBtn').innerText = (currentQuiz === quizQuestions.length - 1) ? 'Finish' : 'Next';
+            document.getElementById('quizResult').innerHTML = '';
+            selectedOption = -1;
+        }
+
+        function selectOption(index) {
+            // remove selected class from all
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            // add selected to clicked
+            document.getElementById(`opt${index}`).classList.add('selected');
+            selectedOption = index;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === -1) {
+                alert('Please select an option!');
+                return;
+            }
+            // check if correct
+            if (selectedOption === quizQuestions[currentQuiz].correct) {
+                score++;
+            }
+            if (currentQuiz < quizQuestions.length - 1) {
+                currentQuiz++;
+                loadQuestion();
+            } else {
+                // quiz finished
+                document.getElementById('quizArea').innerHTML = `<h4>Quiz Completed!</h4><p>Your score: ${score}/${quizQuestions.length}</p>`;
+            }
+        }
+
+        // -------------------- EVENT LISTENERS --------------------
+        document.getElementById('boardFilter').addEventListener('change', renderPapers);
+        document.getElementById('classFilter').addEventListener('change', renderPapers);
+        document.getElementById('yearFilter').addEventListener('change', renderPapers);
+
+        // -------------------- INITIAL RENDER --------------------
+        window.onload = function() {
+            renderNotes();
+            renderPapers();
+            renderDateSheets();
+            loadQuestion();
+        };
+
+    </script>
+</body>
+</html>'
